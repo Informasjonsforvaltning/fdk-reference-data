@@ -48,6 +48,7 @@ import static no.fdk.referencedata.LocalHarvestFixtures.ROLE_TYPES_SIZE;
 import static no.fdk.referencedata.LocalHarvestFixtures.SERVICE_CHANNEL_TYPES_SIZE;
 import static no.fdk.referencedata.LocalHarvestFixtures.SERVICE_OUTPUT_TYPES_SIZE;
 import static no.fdk.referencedata.LocalHarvestFixtures.HIGH_VALUE_DATASET_TYPES_SIZE;
+import static no.fdk.referencedata.LocalHarvestFixtures.PROVENANCE_ACTIVITY_TYPES_SIZE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -92,6 +93,7 @@ public class StandardCodeListGraphQlIntegrationTest extends AbstractContainerTes
             "legal-resource-type",
             "service-output-type",
             "high-value-dataset-type",
+            "provenance-activity-type",
             "mobility-theme",
             "mobility-condition",
             "mobility-data-standard"
@@ -142,6 +144,7 @@ public class StandardCodeListGraphQlIntegrationTest extends AbstractContainerTes
                 caseOf("legal-resource-type", "legalResourceTypes", "legalResourceTypeByCode", LEGAL_RESOURCE_TYPES_SIZE, "regulation"),
                 caseOf("service-output-type", "serviceOutputTypes", "serviceOutputTypeByCode", SERVICE_OUTPUT_TYPES_SIZE, "permit"),
                 caseOf("high-value-dataset-type", "highValueDatasetTypes", "highValueDatasetTypeByCode", HIGH_VALUE_DATASET_TYPES_SIZE, "national-hvd"),
+                caseOf("provenance-activity-type", "provenanceActivityTypes", "provenanceActivityTypeByCode", PROVENANCE_ACTIVITY_TYPES_SIZE, "ai-creation"),
                 caseOf("mobility-theme", "mobilityThemes", "mobilityThemeByCode", MOBILITY_THEMES_SIZE, "speed-limits"),
                 caseOf("mobility-condition", "mobilityConditions", "mobilityConditionByCode", MOBILITY_CONDITIONS_SIZE, "other"),
                 caseOf("mobility-data-standard", "mobilityDataStandards", "mobilityDataStandardByCode", MOBILITY_DATA_STANDARDS_SIZE, "gml")

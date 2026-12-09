@@ -66,6 +66,9 @@ type Query {
   highValueDatasetTypes: [HighValueDatasetType!]!
   highValueDatasetTypeByCode(code: String!): HighValueDatasetType
 
+  provenanceActivityTypes: [ProvenanceActivityType!]!
+  provenanceActivityTypeByCode(code: String!): ProvenanceActivityType
+
   languages: [Language!]!
   languageByCode(code: String!): Language
 
@@ -265,6 +268,12 @@ type ServiceOutputType {
 }
 
 type HighValueDatasetType {
+  uri: ID!
+  code: String
+  label: LocalizedStrings
+}
+
+type ProvenanceActivityType {
   uri: ID!
   code: String
   label: LocalizedStrings
