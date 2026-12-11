@@ -1,0 +1,10 @@
+query ProvenanceActivityTypeByCode($code: String!) {
+    provenanceActivityTypeByCode(code: $code) {
+        uri
+        code
+        label {
+            nb
+            en
+        }
+    }
+}

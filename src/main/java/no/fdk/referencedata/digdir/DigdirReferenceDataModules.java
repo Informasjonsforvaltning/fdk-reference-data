@@ -46,6 +46,10 @@ import no.fdk.referencedata.digdir.highvaluedatasettype.HighValueDatasetType;
 import no.fdk.referencedata.digdir.highvaluedatasettype.HighValueDatasetTypeRepository;
 import no.fdk.referencedata.digdir.highvaluedatasettype.HighValueDatasetTypeService;
 import no.fdk.referencedata.digdir.highvaluedatasettype.HighValueDatasetTypes;
+import no.fdk.referencedata.digdir.provenanceactivitytype.ProvenanceActivityType;
+import no.fdk.referencedata.digdir.provenanceactivitytype.ProvenanceActivityTypeRepository;
+import no.fdk.referencedata.digdir.provenanceactivitytype.ProvenanceActivityTypeService;
+import no.fdk.referencedata.digdir.provenanceactivitytype.ProvenanceActivityTypes;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -75,6 +79,8 @@ public class DigdirReferenceDataModules {
     private final ServiceOutputTypeRepository serviceOutputTypeRepository;
     private final HighValueDatasetTypeService highValueDatasetTypeService;
     private final HighValueDatasetTypeRepository highValueDatasetTypeRepository;
+    private final ProvenanceActivityTypeService provenanceActivityTypeService;
+    private final ProvenanceActivityTypeRepository provenanceActivityTypeRepository;
 
     @Bean
     public ReferenceDataModule conceptSubjectModule() {
@@ -236,6 +242,22 @@ public class DigdirReferenceDataModules {
                 list -> HighValueDatasetTypes.builder().highValueDatasetTypes(list).build(),
                 highValueDatasetTypeService::getRdf,
                 HighValueDatasetType.class);
+    }
+
+    @Bean
+    public ReferenceDataModule provenanceActivityTypeModule() {
+        return module("provenance-activity-type", provenanceActivityTypeService, provenanceActivityTypeApi(), CRON_PROVENANCE_ACTIVITY_TYPE);
+    }
+
+    @Bean
+    public CodeListApi<ProvenanceActivityType> provenanceActivityTypeApi() {
+        return CodeListApis.standard(
+                "/digdir/provenance-activity-types",
+                CodeListRepository.of(provenanceActivityTypeRepository::findAll, provenanceActivityTypeRepository::findByCode),
+                CodeListApis.sortByUri(ProvenanceActivityType::getUri),
+                list -> ProvenanceActivityTypes.builder().provenanceActivityTypes(list).build(),
+                provenanceActivityTypeService::getRdf,
+                ProvenanceActivityType.class);
     }
 
     private static ReferenceDataModule module(String id, HarvestableReferenceData service, CodeListApi<?> api, String cron) {

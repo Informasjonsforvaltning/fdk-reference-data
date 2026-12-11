@@ -1,0 +1,10 @@
+query {
+    provenanceActivityTypes {
+        uri
+        code
+        label {
+            nb
+            en
+        }
+    }
+}

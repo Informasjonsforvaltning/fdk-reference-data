@@ -1,0 +1,89 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uneskos: <http://purl.org/umu/uneskos#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision> a skos:Concept,
+        prov:Activity ;
+    dct:identifier "https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision"^^xsd:anyURI ;
+    dct:publisher <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827> ;
+    skos:definition "decision made in the exercise of public authority which generally or specifically determines the rights or duties of private persons (individual persons or other private legal persons)"@en,
+        "avgjørelse som treffes under utøving av offentlig myndighet og som generelt eller konkret er bestemmende for rettigheter eller plikter til private personer (enkeltpersoner eller andre private rettssubjekter)"@nb ;
+    skos:inScheme <https://data.norge.no/vocabulary/provenance-activity-type> ;
+    skos:prefLabel "administrative decision"@en,
+        "vedtak"@nb,
+        "vedtak"@nn ;
+    skos:topConceptOf <https://data.norge.no/vocabulary/provenance-activity-type> ;
+    adms:status <http://publications.europa.eu/resource/authority/concept-status/CURRENT> ;
+    dcat:contactPoint <https://data.norge.no/vocabulary/provenance-activity-type#Digdir> .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#ai-creation> a skos:Concept,
+        prov:Activity ;
+    dct:identifier "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation"^^xsd:anyURI ;
+    dct:publisher <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827> ;
+    skos:definition "creating relevant information using artificial intelligence (AI)"@en,
+        "generering av relevante opplysninger ved bruk av kunstig intelligens (KI)"@no ;
+    skos:inScheme <https://data.norge.no/vocabulary/provenance-activity-type> ;
+    skos:prefLabel "AI creation"@en,
+        "KI-generering"@nb,
+        "KI-generering"@nn ;
+    adms:status <http://publications.europa.eu/resource/authority/concept-status/CURRENT> ;
+    dcat:contactPoint <https://data.norge.no/vocabulary/provenance-activity-type#Digdir> .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-third-party> a skos:Concept,
+        prov:Activity ;
+    dct:identifier "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-third-party"^^xsd:anyURI ;
+    dct:publisher <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827> ;
+    skos:definition "collecting relevant information from a third party"@en,
+        "innhenting av relevante opplysninger fra en tredjepart"@no ;
+    skos:inScheme <https://data.norge.no/vocabulary/provenance-activity-type> ;
+    skos:prefLabel "collecting from third party"@en,
+        "innhenting fra tredjepart"@nb,
+        "innhenting frå tredjepart"@nn ;
+    adms:status <http://publications.europa.eu/resource/authority/concept-status/CURRENT> ;
+    dcat:contactPoint <https://data.norge.no/vocabulary/provenance-activity-type#Digdir> .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user> a skos:Concept,
+        prov:Activity ;
+    dct:identifier "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"^^xsd:anyURI ;
+    dct:publisher <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827> ;
+    skos:definition "collecting relevant information from the user"@en,
+        "innhenting av relevante opplysninger fra brukeren"@no ;
+    skos:inScheme <https://data.norge.no/vocabulary/provenance-activity-type> ;
+    skos:prefLabel "collecting from the user"@en,
+        "innhenting fra brukeren"@nb,
+        "innhenting frå brukaren"@nn ;
+    adms:status <http://publications.europa.eu/resource/authority/concept-status/CURRENT> ;
+    dcat:contactPoint <https://data.norge.no/vocabulary/provenance-activity-type#Digdir> .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#Digdir> a vcard:Organization ;
+    vcard:hasEmail "informasjonsforvaltning@digdir.no"^^xsd:anyURI ;
+    vcard:hasOrganizationName "Norwegian Digitalisation Agency (Digdir)"@en,
+        "Digitaliseringsdirektoratet (Digdir)"@nb .
+
+<https://data.norge.no/vocabulary/provenance-activity-type> a skos:ConceptScheme ;
+    dct:description "Controlled vocabulary with predefined provenance activity types, primarily meant to be used in connection with descriptions of provenance of datasets."@en,
+        "Kontrollert vokabular med predefinerte proveniens aktivitetstyper, primært ment for å brukes i forbindelse med beskrivelse av proveniens til datasett."@nb ;
+    dct:identifier "https://data.norge.no/vocabulary/provenance-activity-type"^^xsd:anyURI ;
+    dct:issued "2023-01-25"^^xsd:date ;
+    dct:language <http://publications.europa.eu/resource/authority/language/ENG>,
+        <http://publications.europa.eu/resource/authority/language/NOB> ;
+    dct:modified "2024-08-12"^^xsd:date ;
+    dct:publisher <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827> ;
+    dct:title "Provenance activity type"@en,
+        "Proveniensaktivitetstype"@nb,
+        "Proveniensaktivitetstype"@nn ;
+    uneskos:contains <https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision>,
+        <https://data.norge.no/vocabulary/provenance-activity-type#ai-creation>,
+        <https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-third-party>,
+        <https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user> ;
+    xkos:numberOfLevels "1"^^xsd:positiveInteger ;
+    schema1:validFrom "2023-01-25"^^xsd:date ;
+    adms:status <http://publications.europa.eu/resource/authority/dataset-status/COMPLETED> .
+
