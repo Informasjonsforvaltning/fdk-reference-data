@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import no.fdk.referencedata.core.HarvestParseException;
 import no.fdk.referencedata.core.HarvestSourceException;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
@@ -16,6 +17,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.io.InputStream;
 
 @Component
 @Slf4j
@@ -40,7 +42,11 @@ public class EnhetHarvester {
 
     protected Model loadModel(org.springframework.core.io.Resource resource) {
         try {
-            return RDFDataMgr.loadModel(resource.getURI().toString(), Lang.TURTLE);
+            Model model = ModelFactory.createDefaultModel();
+            try (InputStream in = resource.getInputStream()) {
+                RDFDataMgr.read(model, in, Lang.TURTLE);
+            }
+            return model;
         } catch (IOException e) {
             throw new HarvestSourceException("Unable to load administrative enheter model", e);
         } catch (RiotException e) {

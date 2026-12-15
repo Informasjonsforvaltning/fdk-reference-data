@@ -1,39 +1,31 @@
 package no.fdk.referencedata.schema.dayofweek;
 
+import no.fdk.referencedata.rdf.RDFUtils;
+import org.apache.jena.riot.Lang;
+
 import no.fdk.referencedata.rdf.SkosMapper;
 
-import lombok.extern.slf4j.Slf4j;
-import no.fdk.referencedata.i18n.Language;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SchemaDO;
-import org.apache.jena.vocabulary.SKOS;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Flux;
 
-import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static java.util.Objects.requireNonNull;
-
-@Slf4j
 @Service
 public class DayOfWeekImporter {
-
 
     private Model model;
 
     List<DayOfWeek> importFromSource() {
         model = ModelFactory.createDefaultModel();
-        model.read(requireNonNull(DayOfWeekImporter.class.getClassLoader().getResource("rdf/schema-day-of-week.ttl"))
-                .toString());
+        RDFUtils.readClasspathResource(model, "rdf/schema-day-of-week.ttl", Lang.TURTLE);
 
         List<Resource> weekDays = model.listResourcesWithProperty(RDF.type, SchemaDO.DayOfWeek).toList();
 
