@@ -135,6 +135,17 @@ public class GeonamesControllerIntegrationTest extends AbstractContainerTest {
     }
 
     @Test
+    public void test_if_post_geonames_fails_with_wrong_api_key() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("X-API-KEY", "wrong-api-key");
+        ResponseEntity<Void> response = restClient.post().uri("/geonames/fylker")
+                .headers(h -> h.addAll(headers))
+                .exchange((request, clientResponse) -> ResponseEntity.status(clientResponse.getStatusCode()).build());
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+    }
+
+    @Test
     public void test_if_post_geonames_triggers_harvest() {
         HttpHeaders headers = new HttpHeaders();
         headers.add("X-API-KEY", "my-api-key");
