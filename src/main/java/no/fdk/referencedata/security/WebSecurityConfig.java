@@ -14,6 +14,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
 
 @Configuration
@@ -34,7 +36,9 @@ public class WebSecurityConfig {
         final APIKeyAuthFilter filter = new APIKeyAuthFilter("X-API-KEY");
         filter.setAuthenticationManager(authentication -> {
             String principal = (String) authentication.getPrincipal();
-            if (StringUtils.isEmpty(principal) || !applicationSettings.getApiKey().equals(principal)) {
+            if (StringUtils.isEmpty(principal) || !MessageDigest.isEqual(
+                    principal.getBytes(StandardCharsets.UTF_8),
+                    applicationSettings.getApiKey().getBytes(StandardCharsets.UTF_8))) {
                 throw new BadCredentialsException("The API key was not found or not the expected value.");
             }
             authentication.setAuthenticated(true);
